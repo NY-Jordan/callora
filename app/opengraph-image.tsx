@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-export const alt = "Callora — Assistant téléphonique pour entreprises, 24h/24"
+export const alt = "Callora — Assistants IA pour vos appels et vos messages"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -60,7 +60,7 @@ export default function Image() {
             maxWidth: "920px",
           }}
         >
-          Ne laissez plus vos appels et demandes sans réponse.
+          Chaque appel et chaque message trouve sa réponse.
         </div>
 
         <div
@@ -71,7 +71,7 @@ export default function Image() {
             color: "rgba(250,250,250,0.65)",
           }}
         >
-          Callora — votre assistant pour les appels et demandes, adapté à votre secteur
+          Voice AI · Message AI
         </div>
       </div>
     ),

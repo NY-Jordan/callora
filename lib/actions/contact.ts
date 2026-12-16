@@ -2,32 +2,38 @@
 
 import { Resend } from "resend"
 
-export type BookDemoErrorCode =
+export type ContactErrorCode =
   | "missingFields"
   | "invalidEmail"
   | "serverMisconfigured"
   | "sendFailed"
 
-export type BookDemoState = {
+export type ContactState = {
   status: "idle" | "success" | "error"
-  error?: BookDemoErrorCode
+  error?: ContactErrorCode
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export async function submitBookDemo(
-  _prevState: BookDemoState,
+const SERVICE_LABELS: Record<string, string> = {
+  voice: "Voice AI",
+  message: "Message AI",
+  both: "Voice AI + Message AI",
+  unsure: "Pas encore décidé",
+}
+
+export async function submitContact(
+  _prevState: ContactState,
   formData: FormData
-): Promise<BookDemoState> {
+): Promise<ContactState> {
   const name = String(formData.get("name") ?? "").trim()
   const email = String(formData.get("email") ?? "").trim()
-  const practice = String(formData.get("practice") ?? "").trim()
+  const company = String(formData.get("company") ?? "").trim()
   const phone = String(formData.get("phone") ?? "").trim()
-  const date = String(formData.get("date") ?? "").trim()
-  const timeSlot = String(formData.get("timeSlot") ?? "").trim()
+  const service = SERVICE_LABELS[String(formData.get("service") ?? "")] ?? SERVICE_LABELS.unsure
   const notes = String(formData.get("notes") ?? "").trim()
 
-  if (!name || !email || !practice) {
+  if (!name || !email || !company) {
     return { status: "error", error: "missingFields" }
   }
   if (!EMAIL_PATTERN.test(email)) {
@@ -41,11 +47,10 @@ export async function submitBookDemo(
   const details = [
     `Nom : ${name}`,
     `Email : ${email}`,
-    `Entreprise : ${practice}`,
+    `Entreprise : ${company}`,
     phone ? `Téléphone : ${phone}` : null,
-    date ? `Date souhaitée : ${date}` : null,
-    timeSlot ? `Créneau souhaité : ${timeSlot}` : null,
-    notes ? `Précisions : ${notes}` : null,
+    `Solution : ${service}`,
+    notes ? `Besoin : ${notes}` : null,
   ]
     .filter(Boolean)
     .join("\n")
@@ -53,9 +58,7 @@ export async function submitBookDemo(
   if (!apiKey) {
     // Not fatal for local dev — log so the request isn't silently lost while
     // RESEND_API_KEY is unset, but surface a clear error to the visitor.
-    console.error(
-      "[book-demo] RESEND_API_KEY is not set. Booking request was not emailed:\n" + details
-    )
+    console.error("[contact] RESEND_API_KEY is not set. Contact request was not emailed:\n" + details)
     return { status: "error", error: "serverMisconfigured" }
   }
 
@@ -66,16 +69,16 @@ export async function submitBookDemo(
       from: fromEmail,
       to: toEmail,
       replyTo: email,
-      subject: `Nouvelle demande de démo — ${practice}`,
+      subject: `Nouveau contact (${service}) — ${company}`,
       text: details,
     })
     if (error) {
-      console.error("[book-demo] Resend returned an error:", error)
+      console.error("[contact] Resend returned an error:", error)
       return { status: "error", error: "sendFailed" }
     }
     return { status: "success" }
   } catch (error) {
-    console.error("[book-demo] Failed to send booking email:", error)
+    console.error("[contact] Failed to send contact email:", error)
     return { status: "error", error: "sendFailed" }
   }
 }

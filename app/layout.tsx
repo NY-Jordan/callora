@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { BrowserCallProvider } from "@/components/landing/browser-call-provider";
 import { LanguageProvider } from "@/components/landing/language-provider";
 import { siteConfig } from "@/lib/site-config";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
@@ -13,9 +12,9 @@ const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
 });
 
-const title = "Callora — Assistant téléphonique pour entreprises, 24h/24";
+const title = "Callora — Assistants IA pour vos appels et vos messages";
 const description =
-  "Callora répond aux appels de votre entreprise quand votre équipe n'est pas disponible : demandes traitées, urgences transférées, résumé de chaque appel. 0,30 €/min.";
+  "Callora conçoit des assistants IA qui répondent à vos clients au téléphone (Voice AI) et sur Instagram, Messenger et WhatsApp (Message AI), même quand votre équipe n'est pas disponible.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -23,13 +22,13 @@ export const metadata: Metadata = {
   description,
   applicationName: siteConfig.name,
   keywords: [
-    "assistant téléphonique entreprise",
-    "standard téléphonique virtuel",
-    "secrétariat téléphonique",
-    "permanence téléphonique 24h/24",
+    "assistant IA entreprise",
     "réceptionniste virtuelle",
     "assistant téléphonique IA",
-    "répondeur intelligent professionnel",
+    "standard téléphonique virtuel",
+    "réponse automatique WhatsApp",
+    "assistant Instagram Messenger",
+    "relation client IA",
   ],
   // Canonical is set per page (app/page.tsx, sector and legal pages) so no
   // route silently inherits the homepage URL.
@@ -67,7 +66,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()) }}
         />
         <LanguageProvider>
-          <BrowserCallProvider>{children}</BrowserCallProvider>
+          {children}
         </LanguageProvider>
         <Analytics />
       </body>

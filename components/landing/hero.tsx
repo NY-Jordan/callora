@@ -1,12 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ArrowRight, PlayCircle } from "lucide-react"
+import { ArrowRight, CheckCircle2, MessageCircle, Phone } from "lucide-react"
 
 import { LinkButton } from "@/components/ui/button"
 
 import { useLanguage } from "./language-provider"
-import { VideoDemo } from "./video-demo"
 
 export function Hero() {
   const { t } = useLanguage()
@@ -51,12 +50,11 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.18 }}
             className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
           >
-            <LinkButton href="#book-demo" size="lg" className="gap-2">
+            <LinkButton href="#solutions" size="lg" className="gap-2">
               {t.hero.ctaPrimary}
               <ArrowRight className="size-4" />
             </LinkButton>
-            <LinkButton href="#how-it-works" variant="outline" size="lg" className="gap-2">
-              <PlayCircle className="size-4" />
+            <LinkButton href="#contact" variant="outline" size="lg">
               {t.hero.ctaSecondary}
             </LinkButton>
           </motion.div>
@@ -76,10 +74,67 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
-          <VideoDemo />
-        </div>
+        <HeroVisual />
       </div>
     </section>
+  )
+}
+
+// Two stacked "inbox" cards, one per product, converging on a single team
+// summary: the brand promise (every channel answered) in one picture.
+function HeroVisual() {
+  const { t } = useLanguage()
+  const v = t.hero.visual
+
+  const cards = [
+    { icon: Phone, label: v.callLabel, line: v.callLine, status: v.callStatus, offset: "lg:-translate-x-6" },
+    {
+      icon: MessageCircle,
+      label: v.messageLabel,
+      line: v.messageLine,
+      status: v.messageStatus,
+      offset: "lg:translate-x-6",
+    },
+  ]
+
+  return (
+    <div className="relative mx-auto flex w-full max-w-md flex-col gap-4 lg:mx-0 lg:justify-self-end">
+      <div className="absolute -inset-10 -z-10 rounded-full bg-teal-soft/60 blur-3xl" />
+
+      {cards.map((card, i) => (
+        <motion.div
+          key={card.label}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 + i * 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className={`rounded-2xl border border-border bg-card p-5 shadow-lg shadow-brand/5 ${card.offset}`}
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-teal-soft text-teal-foreground">
+              <card.icon className="size-4" />
+            </span>
+            <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+              {card.label}
+            </span>
+            <span className="ml-auto size-2 animate-pulse rounded-full bg-teal" />
+          </div>
+          <p className="mt-4 text-base font-medium text-foreground">{card.line}</p>
+          <p className="mt-3 flex items-center gap-1.5 text-sm text-teal-foreground">
+            <CheckCircle2 className="size-4" />
+            {card.status}
+          </p>
+        </motion.div>
+      ))}
+
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.6 }}
+        className="flex items-center justify-center gap-2 self-center rounded-full bg-brand px-4 py-2 text-sm font-medium text-brand-foreground shadow-md"
+      >
+        <span className="size-1.5 rounded-full bg-success" />
+        {v.summary}
+      </motion.div>
+    </div>
   )
 }

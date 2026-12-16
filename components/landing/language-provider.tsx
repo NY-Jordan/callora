@@ -44,3 +44,8 @@ export function useLanguage() {
   if (!ctx) throw new Error("useLanguage must be used within a LanguageProvider")
   return ctx
 }
+
+// Picks the current locale's entry from a component-local copy object.
+export function useCopy<T>(copy: Record<Locale, T>) {
+  return copy[useLanguage().locale]
+}

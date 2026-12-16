@@ -1,7 +1,7 @@
 "use client"
 
 import { AnimateIn } from "../animate-in"
-import { useSectorCopy } from "../sectors/kit"
+import { useCopy } from "../language-provider"
 import { SectionHeading } from "../section-heading"
 import { WaitlistForm } from "./waitlist-form"
 
@@ -19,7 +19,7 @@ const copy = {
 }
 
 export function WaitlistPage() {
-  const c = useSectorCopy(copy)
+  const c = useCopy(copy)
 
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">

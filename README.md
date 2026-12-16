@@ -1,8 +1,11 @@
 # Callora
 
-Landing page marketing pour **Callora**, un logiciel de réceptionniste IA pour cabinets dentaires. Le produit s'appelle **Ora** : elle répond aux appels 24/7, comprend les demandes des patients, et transmet un résumé clair à l'équipe du cabinet.
+Site de marque **Callora** (`callora.agency`). Il présente les deux produits et renvoie vers leurs sites dédiés :
 
-Ceci est uniquement la landing page + un aperçu produit convaincant (dashboard, démo d'appel). Aucune application SaaS réelle n'est branchée — toutes les interactions sont simulées côté front.
+- **Callora Voice AI** : réceptionniste téléphonique IA, sur `voice.callora.agency` (dépôt `callora-voice`)
+- **Callora Message AI** : assistant pour Instagram, Messenger et WhatsApp, sur `message.callora.agency` (dépôt `callora-message-ai`)
+
+Ce site héberge aussi la liste d'attente Message AI (`/callora-msg/liste-attente`), vers laquelle pointe le site Message AI, ainsi que les pages légales. Les anciennes pages `/pour-les/*` redirigent en 308 vers le site Voice AI.
 
 ## Stack
 

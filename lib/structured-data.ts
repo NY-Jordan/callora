@@ -1,6 +1,4 @@
-import { getIndustryPath, industriesByLocale, type IndustrySlug } from "@/lib/industries"
-import { industrySeoByLocale } from "@/lib/industry-seo"
-import { absoluteUrl, siteConfig } from "@/lib/site-config"
+import { productUrls, siteConfig } from "@/lib/site-config"
 import { translations } from "@/lib/translations"
 
 // JSON-LD builders. Each function returns a plain object matching a
@@ -15,7 +13,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.png`,
     description:
-      "Callora is a platform of AI assistants that help businesses across industries answer calls and handle incoming requests when their team is unavailable.",
+      "Callora builds AI assistants that answer businesses' phone calls (Voice AI) and messaging apps (Message AI) when their team is unavailable.",
   }
 }
 
@@ -29,26 +27,32 @@ export function websiteJsonLd() {
   }
 }
 
-// SoftwareApplication is used (rather than Service) because Callora is a
-// SaaS product with a dashboard, not a professional service booked directly.
-export function softwareApplicationJsonLd() {
+// The two products, each linked to its own site. Pricing lives on those
+// sites, so no Offer is declared here.
+export function productsJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: `${siteConfig.name} — Ora`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    description:
-      "Ora, Callora's phone assistant, answers business calls 24/7, handles routine requests, and syncs call summaries to a dashboard — adapting to each industry's workflow.",
-    url: siteConfig.url,
-    offers: {
-      "@type": "Offer",
-      price: "0.30",
-      priceCurrency: "EUR",
-      priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
-      availability: "https://schema.org/InStock",
-      description: "Usage-based early-access pricing: €0.30 per minute of calls handled, no fixed subscription.",
-    },
+    "@type": "ItemList",
+    itemListElement: [
+      {
+        "@type": "SoftwareApplication",
+        name: `${siteConfig.name} Voice AI`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: productUrls.voice,
+        description:
+          "AI phone receptionist that answers business calls 24/7, handles routine requests, transfers urgent calls and sends a summary of each call.",
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: `${siteConfig.name} Message AI`,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: productUrls.message,
+        description:
+          "AI assistant that handles Instagram, Facebook Messenger and WhatsApp messages in one inbox and drafts replies in the business's tone.",
+      },
+    ].map((item, i) => ({ "@type": "ListItem", position: i + 1, item })),
   }
 }
 
@@ -67,52 +71,5 @@ export function faqJsonLd() {
         text: item.answer,
       },
     })),
-  }
-}
-
-// One @graph per sector page: breadcrumb, the sector-specific service, and
-// the FAQ rendered on that page (default locale, as server-rendered).
-export function industryJsonLd(slug: IndustrySlug) {
-  const industry = industriesByLocale[siteConfig.defaultLocale][slug]
-  const seo = industrySeoByLocale[siteConfig.defaultLocale][slug]
-  const url = absoluteUrl(getIndustryPath(slug))
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") },
-          { "@type": "ListItem", position: 2, name: "Secteurs", item: absoluteUrl("/#secteurs") },
-          { "@type": "ListItem", position: 3, name: industry.name, item: url },
-        ],
-      },
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: `${siteConfig.name} — ${seo.serviceType}`,
-        serviceType: seo.serviceType,
-        description: seo.description,
-        url,
-        provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-        audience: { "@type": "BusinessAudience", audienceType: seo.audience },
-        offers: {
-          "@type": "Offer",
-          price: "0.30",
-          priceCurrency: "EUR",
-          description: "Tarif à l'usage : 0,30 € par minute d'appel traitée, sans abonnement.",
-        },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: seo.faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      },
-    ],
   }
 }
