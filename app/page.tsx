@@ -8,7 +8,10 @@ import { Hero } from "@/components/landing/hero"
 import { HowItWorks } from "@/components/landing/how-it-works"
 import { IndustriesSection } from "@/components/landing/industries-section"
 import { Navbar } from "@/components/landing/navbar"
-import { ProblemSection } from "@/components/landing/problem-section"
+import { ChannelsMarquee } from "@/components/landing/sim/channels-marquee"
+import { DayTimeline } from "@/components/landing/sim/day-timeline"
+import { MessageShowcase } from "@/components/landing/sim/message-showcase"
+import { VoiceShowcase } from "@/components/landing/sim/voice-showcase"
 import { Solutions } from "@/components/landing/solutions"
 import { faqJsonLd, productsJsonLd } from "@/lib/structured-data"
 
@@ -30,8 +33,11 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <ChannelsMarquee />
         <Solutions />
-        <ProblemSection />
+        <VoiceShowcase />
+        <MessageShowcase />
+        <DayTimeline />
         <HowItWorks />
         <IndustriesSection />
         <Faq />

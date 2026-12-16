@@ -20,15 +20,6 @@ const fr = {
     ctaPrimary: "Découvrir nos solutions",
     ctaSecondary: "Nous contacter",
     badges: ["Aucun matériel à installer", "Adapté à votre activité", "Vous gardez le contrôle"],
-    visual: {
-      callLabel: "Appel entrant",
-      callLine: "« Bonjour, avez-vous un créneau cette semaine ? »",
-      callStatus: "Pris en charge par Voice AI",
-      messageLabel: "Nouveau message",
-      messageLine: "« Il est encore disponible en beige ? »",
-      messageStatus: "Réponse préparée par Message AI",
-      summary: "Résumé envoyé à votre équipe",
-    },
   },
   solutions: {
     eyebrow: "Nos solutions",
@@ -66,29 +57,7 @@ const fr = {
       status: "Accès anticipé",
     },
   },
-  problem: {
-    eyebrow: "Le constat",
-    title: "Vos clients vous contactent partout. Votre équipe ne peut pas être partout.",
-    description:
-      "Téléphone, Instagram, WhatsApp, Messenger : chaque demande sans réponse est une opportunité qui part ailleurs.",
-    items: [
-      {
-        title: "Appels manqués",
-        detail: "Votre équipe est déjà avec un client, ou l'entreprise est fermée. L'appelant ne rappellera pas toujours.",
-      },
-      {
-        title: "Messages en attente",
-        detail: "Une question sur un prix ou une disponibilité reste sans réponse pendant des heures, puis le client achète ailleurs.",
-      },
-      {
-        title: "Questions répétitives",
-        detail: "Horaires, tarifs, adresse : votre équipe répète les mêmes réponses au lieu de se concentrer sur l'essentiel.",
-      },
-    ],
-  },
   howItWorks: {
-    eyebrow: "Comment ça marche",
-    title: "Une mise en place simple, quel que soit le canal.",
     steps: [
       {
         title: "Nous apprenons votre activité",
@@ -102,22 +71,6 @@ const fr = {
         title: "Votre équipe garde la main",
         detail: "Résumés, demandes à traiter et transfert vers un humain quand c'est nécessaire.",
       },
-    ],
-  },
-  industries: {
-    eyebrow: "Secteurs",
-    title: "Pensé pour les entreprises qui vivent de la relation client.",
-    description: "Cabinets, commerces, agences, ateliers : Callora s'adapte à votre métier et à son vocabulaire.",
-    items: [
-      "Cabinets dentaires",
-      "Cliniques et cabinets médicaux",
-      "Salons de coiffure et beauté",
-      "Garages",
-      "Agences immobilières",
-      "Cabinets d'avocats",
-      "Hôtels",
-      "Boutiques et e-commerce",
-      "Services professionnels",
     ],
   },
   faq: {
@@ -216,15 +169,6 @@ const en: Translations = {
     ctaPrimary: "Explore our solutions",
     ctaSecondary: "Contact us",
     badges: ["No hardware to install", "Tailored to your business", "You stay in control"],
-    visual: {
-      callLabel: "Incoming call",
-      callLine: "“Hi, do you have any availability this week?”",
-      callStatus: "Handled by Voice AI",
-      messageLabel: "New message",
-      messageLine: "“Is it still available in beige?”",
-      messageStatus: "Reply drafted by Message AI",
-      summary: "Summary sent to your team",
-    },
   },
   solutions: {
     eyebrow: "Our solutions",
@@ -261,29 +205,7 @@ const en: Translations = {
       status: "Early access",
     },
   },
-  problem: {
-    eyebrow: "The problem",
-    title: "Your customers reach you everywhere. Your team can't be everywhere.",
-    description:
-      "Phone, Instagram, WhatsApp, Messenger: every unanswered request is an opportunity going elsewhere.",
-    items: [
-      {
-        title: "Missed calls",
-        detail: "Your team is already with a customer, or you're closed. Callers don't always call back.",
-      },
-      {
-        title: "Messages left waiting",
-        detail: "A question about a price or availability sits for hours, then the customer buys elsewhere.",
-      },
-      {
-        title: "Repetitive questions",
-        detail: "Hours, prices, address: your team repeats the same answers instead of focusing on what matters.",
-      },
-    ],
-  },
   howItWorks: {
-    eyebrow: "How it works",
-    title: "A simple setup, whatever the channel.",
     steps: [
       {
         title: "We learn your business",
@@ -297,22 +219,6 @@ const en: Translations = {
         title: "Your team stays in control",
         detail: "Summaries, requests to follow up and handoff to a human when needed.",
       },
-    ],
-  },
-  industries: {
-    eyebrow: "Industries",
-    title: "Built for businesses that live on customer relationships.",
-    description: "Practices, shops, agencies, workshops: Callora adapts to your trade and its vocabulary.",
-    items: [
-      "Dental practices",
-      "Clinics and medical practices",
-      "Hair and beauty salons",
-      "Garages",
-      "Real estate agencies",
-      "Law firms",
-      "Hotels",
-      "Shops and e-commerce",
-      "Professional services",
     ],
   },
   faq: {
