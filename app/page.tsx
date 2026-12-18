@@ -13,7 +13,7 @@ import { DayTimeline } from "@/components/landing/sim/day-timeline"
 import { MessageShowcase } from "@/components/landing/sim/message-showcase"
 import { VoiceShowcase } from "@/components/landing/sim/voice-showcase"
 import { Solutions } from "@/components/landing/solutions"
-import { faqJsonLd, productsJsonLd } from "@/lib/structured-data"
+import { faqJsonLd, productsJsonLd, siteNavigationJsonLd } from "@/lib/structured-data"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -29,6 +29,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationJsonLd()) }}
       />
       <Navbar />
       <main className="flex-1">

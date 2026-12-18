@@ -58,7 +58,9 @@ export function Solutions() {
 
                 <div className="flex flex-col gap-3">
                   <h3 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">
-                    Callora {product.name}
+                    <a href={productUrls[id]} className="hover:underline underline-offset-4">
+                      Callora {product.name}
+                    </a>
                   </h3>
                   <p className={cn("text-lg font-medium", featured ? "text-white" : "text-foreground")}>
                     {product.tagline}
